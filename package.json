@@ -1,0 +1,9 @@
+{
+  "name": "rezics-ops",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.5.0",
+  "dependencies": {
+    "cf": "1.4.0"
+  }
+}

@@ -1,8 +1,9 @@
 # REZICS operations
 
-This private repository owns the Debian service definitions, local snapshots, mail recovery and
-read-only fleet checks. Product builds, deployment and the WAL and journal recovery tools live in
-[rezics-next](https://github.com/rezics/rezics-next/tree/dev/tools/release).
+Production work starts here. Read [AGENTS.md](AGENTS.md) and use the [operations index](docs/production.md).
+This repository owns the Debian fleet, live releases, rollbacks, migrations, signed application
+channels, Cloudflare publication, backups, incidents and recovery. Product builds, staging and
+artifact contracts live in [rezics-next](https://github.com/rezics/rezics-next/tree/dev/tools/release).
 
 | Host | Services | Daily work, UTC |
 | --- | --- | --- |
@@ -11,9 +12,11 @@ read-only fleet checks. Product builds, deployment and the WAL and journal recov
 
 ## Start here
 
-Run `task check` with Python 3.11+, Bash and Go Task. It validates both manifests, checks script
-syntax and renders network settings in memory using documentation addresses. It runs offline.
-Use `task --list` to discover the production checks. No automatic deploy runs on push.
+Run `task --list`. Install Python 3.11+, Bash, Go Task, Git and Bun 1.5.0. Keep a sibling
+rezics-next clone with the pinned revision or set REZICS_SOURCE to an absolute checkout path.
+Run `bun install --frozen-lockfile --ignore-scripts` and `task check`. Local validation runs offline
+with documentation addresses and no operator profile. See [deployment](docs/deployment.md) before
+using any production command. Pushing to GitHub never activates a release.
 
 Keep the private operator directory outside the checkout. It defaults to `../.secrets`. Set
 `REZICS_SECRETS` to its absolute path if this checkout lives elsewhere. Keep the directory owner-only.
@@ -22,6 +25,9 @@ Never commit rendered files, passwords, operator identities, recovery data or pr
 | Relative path under the private root | Purpose |
 | --- | --- |
 | `secret.json`, `server/{a,b}/operator-ed25519` | SSH targets and existing operator identities |
+| `rezics-token.json`, `secret.json` | Worker token and Cloudflare account |
+| `application-signing/{browser,vault}.pem` | Owner-only application signing keys |
+| `releases/production/` | Product configuration, installed state, history and release lock |
 | `releases/production/services/network.json` | Private IPv4 addresses keyed by a and b |
 | `releases/production/services/mail.json` | Expected domain, mail hostname and address |
 | `releases/production/services/forwarding.json` | Private address reference for operator review |
@@ -63,5 +69,5 @@ Databasus before any host move. The socket proxy on A routes to B over the priva
 The two `rezics-next-snapshot` timers store distinct local recovery sets in
 `/var/backups/rezics-next`. Verify the selected directory with `sha256sum -c checksums`.
 The A job captures the erasure journal. The B job captures the application databases. Preserve
-journal continuity across restores. Follow the [application recovery guide](https://github.com/rezics/rezics-next/tree/dev/tools/release/recovery)
+journal continuity across restores. Follow the [application recovery guide](docs/recovery.md)
 for PostgreSQL point-in-time and offsite journal recovery.

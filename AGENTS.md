@@ -1,12 +1,14 @@
-# Working on REZICS operations
+# REZICS production operations
 
-Use English in code and documentation. Keep this repository private. Begin with README.md
-and the target host manifest. Update shared definitions once and review both hosts.
+This private repository owns production operations. Use the [operations skill](.agents/skills/rezics-ops/SKILL.md)
+and [routing table](docs/production.md) before accessing a service. Use English in code, commits and documentation.
+Keep one owner for each operation. Extend the owning command and runbook when a procedure is missing.
+Record the cause of emergency drift and reconcile it with the repository before closing an incident.
 
-Keep all secrets, origin addresses, operator profiles, generated configurations and recovery
-sets outside Git. Never print credentials or dump raw remote logs. Read only the fields a task
-requires. Use the Cloudflare CLI for intentional Cloudflare changes.
+Keep all secrets, operator identities, origin addresses, private profiles, generated configurations and
+recovery sets outside Git. Never print credentials or raw remote logs. Use the Cloudflare CLI for
+Cloudflare changes. Use the selected host manifests for service work. Review shared definitions on both hosts.
 
-Run `task check` for a local review. Use `task status` for a requested live comparison.
-Keep server changes, restores, credential changes and DNS changes separate from local checks.
-Never activate files, send mail, delete resources or rotate keys as part of verification.
+Run `task check` for local changes. Use `task status` for requested fleet comparisons and
+`task release:status` for installed products. Verification never activates services, sends mail, migrates,
+restores, rotates credentials or changes DNS. Apply changes only within the operator's authorization.

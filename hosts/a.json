@@ -34,5 +34,35 @@
     "user": "root",
     "group": "root",
     "source": "services/databasus/databasus-proxy.socket"
+  },
+  "/usr/local/sbin/rezics-offsite": {
+    "mode": "0o700",
+    "user": "root",
+    "group": "root",
+    "source": "recovery/application/offsite"
+  },
+  "/usr/local/sbin/rezics-rehearse": {
+    "mode": "0o700",
+    "user": "root",
+    "group": "root",
+    "source": "recovery/application/rehearse"
+  },
+  "/etc/systemd/system/rezics-offsite@.service": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "recovery/application/rezics-offsite@.service"
+  },
+  "/etc/systemd/system/rezics-offsite@check.timer": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "recovery/application/rezics-offsite@check.timer"
+  },
+  "/etc/systemd/system/rezics-offsite@journal.timer": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "recovery/application/rezics-offsite@journal.timer"
   }
 }

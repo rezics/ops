@@ -14,3 +14,5 @@ mail.json
 forwarding.json
 secret.json
 stalwart*.json
+
+node_modules/

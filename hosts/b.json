@@ -68,5 +68,59 @@
   "/usr/local/bin/stalwart": {
     "sha256": "55d7c2fdd601245bb8116914f3a6ec4ec4ba0d710b4e7f685763fdb9d9d066b6",
     "version": "1.3.2"
+  },
+  "/usr/local/sbin/rezics-offsite": {
+    "mode": "0o700",
+    "user": "root",
+    "group": "root",
+    "source": "recovery/application/offsite"
+  },
+  "/usr/local/sbin/rezics-rehearse": {
+    "mode": "0o700",
+    "user": "root",
+    "group": "root",
+    "source": "recovery/application/rehearse"
+  },
+  "/usr/local/sbin/rezics-postgres-recovery": {
+    "mode": "0o700",
+    "user": "root",
+    "group": "root",
+    "source": "recovery/application/postgres"
+  },
+  "/etc/systemd/system/rezics-offsite@.service": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "recovery/application/rezics-offsite@.service"
+  },
+  "/etc/systemd/system/rezics-offsite@check.timer": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "recovery/application/rezics-offsite@check.timer"
+  },
+  "/etc/systemd/system/rezics-wal.service": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "recovery/application/rezics-wal.service"
+  },
+  "/etc/systemd/system/rezics-basebackup.service": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "recovery/application/rezics-basebackup.service"
+  },
+  "/etc/systemd/system/rezics-basebackup.timer": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "recovery/application/rezics-basebackup.timer"
+  },
+  "/etc/systemd/system/rezics-offsite@database.timer": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "recovery/application/rezics-offsite@database.timer"
   }
 }
