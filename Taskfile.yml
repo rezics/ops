@@ -1,0 +1,25 @@
+version: "3"
+tasks:
+  default:
+    cmds:
+      - task --list
+  check:
+    desc: Validate manifests and scripts locally without private inputs
+    cmds:
+      - ./scripts/fleet validate
+  status:
+    desc: Compare deployed files and check production services, daily jobs and mail DNS
+    cmds:
+      - ./scripts/fleet check
+  dns:
+    desc: Check public mail routing and key records
+    cmds:
+      - ./scripts/fleet dns
+  mail:verify:
+    desc: Stream the latest offsite dump through a catalogue check on B
+    cmds:
+      - ./scripts/fleet verify-mail
+  mail:list:
+    desc: List recent recovery points directly from private storage
+    cmds:
+      - ./recovery/mail

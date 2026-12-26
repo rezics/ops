@@ -1,0 +1,13 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+cd /
+dir=/var/backups/stalwart
+install -d -m 0700 "$dir"
+exec 9>"$dir/lock"
+flock -n 9
+dump="$dir/stalwart.dump"
+trap 'rm -f "$dump"' EXIT
+runuser -u postgres -- /usr/lib/postgresql/19/bin/pg_dump -Fc --dbname=stalwart > "$dump"
+/usr/lib/postgresql/19/bin/pg_restore -l "$dump" >/dev/null
+restic backup --host B --tag mail-debian "$dump" /var/lib/stalwart-secrets /etc/stalwart /var/lib/acme/mail.rezics.com

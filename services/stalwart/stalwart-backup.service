@@ -1,0 +1,8 @@
+[Unit]
+Description=Stalwart consistent backup to existing R2 Restic repository
+Wants=network-online.target
+After=network-online.target
+[Service]
+Type=oneshot
+EnvironmentFile=/var/lib/stalwart-secrets/backup.env
+ExecStart=/usr/local/sbin/backup-stalwart

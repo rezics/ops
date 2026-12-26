@@ -1,0 +1,5 @@
+#!/bin/sh
+set -eu
+install -m 640 -o stalwart -g stalwart "$RENEWED_LINEAGE/fullchain.pem" /var/lib/acme/mail.rezics.com/fullchain.pem
+install -m 640 -o stalwart -g stalwart "$RENEWED_LINEAGE/privkey.pem" /var/lib/acme/mail.rezics.com/key.pem
+systemctl restart stalwart

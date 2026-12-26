@@ -1,0 +1,10 @@
+[Unit]
+Description=Snapshot REZICS production data
+After=docker.service
+Requires=docker.service
+[Service]
+Type=oneshot
+UMask=0077
+ExecStart=/usr/local/sbin/rezics-next-snapshot
+TimeoutStartSec=30min
+Nice=10

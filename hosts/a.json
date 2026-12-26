@@ -1,0 +1,38 @@
+{
+  "/opt/rezics/compose.yml": {
+    "mode": "0o600",
+    "user": "root",
+    "group": "root",
+    "source": "services/outline/compose.yml"
+  },
+  "/usr/local/sbin/rezics-next-snapshot": {
+    "mode": "0o700",
+    "user": "root",
+    "group": "root",
+    "source": "backup/a/rezics-next-snapshot"
+  },
+  "/etc/systemd/system/rezics-next-snapshot.service": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "backup/rezics-next-snapshot.service"
+  },
+  "/etc/systemd/system/rezics-next-snapshot.timer": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "backup/a/rezics-next-snapshot.timer"
+  },
+  "/etc/systemd/system/databasus-proxy.service": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "services/databasus/databasus-proxy.service"
+  },
+  "/etc/systemd/system/databasus-proxy.socket": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "services/databasus/databasus-proxy.socket"
+  }
+}

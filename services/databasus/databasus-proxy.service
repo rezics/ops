@@ -1,0 +1,5 @@
+[Unit]
+Requires=wg-quick@wg-rezics.service
+After=wg-quick@wg-rezics.service
+[Service]
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd {{ADDRESS_B}}:4005

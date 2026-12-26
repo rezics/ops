@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres@sha256:081f1bc7bd5e143dbb6e487b710bbc27712cdcfaced4c071b8e47349aa1b4171
+    restart: unless-stopped
+    env_file: /opt/rezics/secrets/postgres.env
+    ports: ["127.0.0.1:55432:55432", "{{ADDRESS_A}}:55432:55432"]
+    command: ["-c", "listen_addresses=*", "-c", "port=55432", "-c", "password_encryption=scram-sha-256", "-c", "max_connections=40", "-c", "shared_buffers=256MB"]
+    volumes: ["/var/lib/outline/postgres:/var/lib/postgresql"]
+  redis:
+    image: redis@sha256:33d7c9a245edd95e6703a0addbeaa48fe40c3b3b4783627a72085155462ebfdb
+    restart: unless-stopped
+    ports: ["127.0.0.1:6379:6379"]
+  outline:
+    image: docker.getoutline.com/outlinewiki/outline@sha256:32d76719c378931dd65d93945930ca380d8376a0337d98a991fcc12b266f33cf
+    restart: unless-stopped
+    network_mode: host
+    env_file: /opt/rezics/secrets/outline.env
+    depends_on: [postgres, redis]
+    volumes: ["/opt/rezics/secrets/outline-r2-access:/run/secrets/outline-r2-access:ro", "/opt/rezics/secrets/outline-r2-secret:/run/secrets/outline-r2-secret:ro", "/var/lib/outline/data:/var/lib/outline/data"]

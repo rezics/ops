@@ -1,0 +1,26 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+base=/var/backups/rezics-next
+cd "$base"
+exec 9>.lock
+flock -n 9
+name=$(date -u +%Y%m%dT%H%M%SZ)
+dir=$(mktemp -d "$base/.capturing-XXXXXX")
+trap 'if [ -n "$dir" ];then rm -rf -- "$dir";fi' EXIT
+cd "$dir"
+volume=$(docker volume inspect --format '{{.Mountpoint}}' rezics-production-erasures)
+test -d "$volume/journal"
+tar -czf journal.tar.gz -C "$volume" journal
+tar -tzf journal.tar.gz >/dev/null
+sha256sum journal.tar.gz > checksums
+sha256sum -c checksums --quiet
+cd "$base"
+mv -T "$dir" "$name"
+dir=
+ln -sfn "$name" latest
+# Keep seven complete days. Prune only timestamped snapshots produced here.
+for snapshot in "$base"/20??????T??????Z;do
+ [[ -d "$snapshot" && -f "$snapshot/checksums" && ! -L "$snapshot" ]] || continue
+ [[ -z "$(find "$snapshot" -maxdepth 0 -mtime +7 -print -quit)" ]] || rm -rf -- "$snapshot"
+done

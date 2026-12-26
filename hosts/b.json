@@ -1,0 +1,72 @@
+{
+  "/opt/rezics/compose.yml": {
+    "mode": "0o600",
+    "user": "root",
+    "group": "root",
+    "source": "services/databasus/compose.yml"
+  },
+  "/usr/local/sbin/rezics-next-snapshot": {
+    "mode": "0o700",
+    "user": "root",
+    "group": "root",
+    "source": "backup/b/rezics-next-snapshot"
+  },
+  "/etc/systemd/system/rezics-next-snapshot.service": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "backup/rezics-next-snapshot.service"
+  },
+  "/etc/systemd/system/rezics-next-snapshot.timer": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "backup/b/rezics-next-snapshot.timer"
+  },
+  "/etc/systemd/system/stalwart.service": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "services/stalwart/stalwart.service"
+  },
+  "/etc/systemd/system/stalwart.service.d/postgresql.conf": {
+    "mode": "0o600",
+    "user": "root",
+    "group": "root",
+    "source": "services/stalwart/postgresql.conf"
+  },
+  "/etc/systemd/system/stalwart-backup.service": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "services/stalwart/stalwart-backup.service"
+  },
+  "/etc/systemd/system/stalwart-backup.timer": {
+    "mode": "0o644",
+    "user": "root",
+    "group": "root",
+    "source": "services/stalwart/stalwart-backup.timer"
+  },
+  "/etc/letsencrypt/renewal-hooks/deploy/stalwart": {
+    "mode": "0o755",
+    "user": "root",
+    "group": "root",
+    "source": "services/stalwart/certbot-deploy"
+  },
+  "/usr/local/bin/start-stalwart": {
+    "mode": "0o755",
+    "user": "root",
+    "group": "root",
+    "source": "services/stalwart/start-stalwart"
+  },
+  "/usr/local/sbin/backup-stalwart": {
+    "mode": "0o700",
+    "user": "root",
+    "group": "root",
+    "source": "services/stalwart/backup-stalwart"
+  },
+  "/usr/local/bin/stalwart": {
+    "sha256": "55d7c2fdd601245bb8116914f3a6ec4ec4ba0d710b4e7f685763fdb9d9d066b6",
+    "version": "1.3.2"
+  }
+}

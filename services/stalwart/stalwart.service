@@ -1,0 +1,17 @@
+[Unit]
+Description=Stalwart mail server
+After=network-online.target
+Wants=network-online.target
+[Service]
+User=stalwart
+Group=stalwart
+ExecStart=/usr/local/bin/start-stalwart
+LoadCredential=admin:/var/lib/stalwart-secrets/admin-password-hash
+Restart=on-failure
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0077
+LimitNOFILE=65536
+[Install]
+WantedBy=multi-user.target

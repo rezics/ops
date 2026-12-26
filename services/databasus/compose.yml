@@ -1,0 +1,6 @@
+services:
+  databasus:
+    image: databasus/databasus:v3.51.0@sha256:5e36075cf2689102547483680b5c509785a9beb2579377abfc3af376d862162d
+    restart: unless-stopped
+    ports: ["{{ADDRESS_B}}:4005:4005"]
+    volumes: ["/var/lib/rezics/databasus:/databasus-data"]

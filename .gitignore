@@ -1,0 +1,16 @@
+.env*
+.secrets/
+.temp/
+*.key
+*.pem
+*.env
+*.dump
+*.tar*
+*.age
+__pycache__/
+*.pyc
+network.json
+mail.json
+forwarding.json
+secret.json
+stalwart*.json

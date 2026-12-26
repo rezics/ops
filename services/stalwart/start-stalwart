@@ -1,0 +1,4 @@
+#!/bin/sh
+export STALWART_HOSTNAME=mail.rezics.com
+export STALWART_RECOVERY_ADMIN="admin:$(cat "$CREDENTIALS_DIRECTORY/admin")"
+exec /usr/local/bin/stalwart --config /etc/stalwart/config.json
