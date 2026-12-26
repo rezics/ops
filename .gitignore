@@ -14,5 +14,6 @@ mail.json
 forwarding.json
 secret.json
 stalwart*.json
-
+rezics-token.json
+recovery-*.json
 node_modules/

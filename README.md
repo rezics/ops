@@ -1,9 +1,9 @@
-# REZICS operations
+# REZICS server operations
 
-Production work starts here. Read [AGENTS.md](AGENTS.md) and use the [operations index](docs/production.md).
-This repository owns the Debian fleet, live releases, rollbacks, migrations, signed application
-channels, Cloudflare publication, backups, incidents and recovery. Product builds, staging and
-artifact contracts live in [rezics-next](https://github.com/rezics/rezics-next/tree/dev/tools/release).
+This repository holds the service definitions and operating procedures for the REZICS Debian
+hosts. Use [rezics-next](https://github.com/rezics/rezics-next/blob/dev/tools/release/README.md)
+for product deployments, schema changes, rollback and product health. Product releases run
+independently of this checkout.
 
 | Host | Services | Daily work, UTC |
 | --- | --- | --- |
@@ -12,11 +12,21 @@ artifact contracts live in [rezics-next](https://github.com/rezics/rezics-next/t
 
 ## Start here
 
-Run `task --list`. Install Python 3.11+, Bash, Go Task, Git and Bun 1.5.0. Keep a sibling
-rezics-next clone with the pinned revision or set REZICS_SOURCE to an absolute checkout path.
-Run `bun install --frozen-lockfile --ignore-scripts` and `task check`. Local validation runs offline
-with documentation addresses and no operator profile. See [deployment](docs/deployment.md) before
-using any production command. Pushing to GitHub never activates a release.
+Install Python 3.11+, Bash and Go Task. Run `task --list` to discover commands and `task check`
+for offline validation using example addresses. No operator profile or other checkout is required.
+
+| Operation | Command | Procedure |
+| --- | --- | --- |
+| Compare deployed files, containers, units, daily jobs and DNS | `task status` | [Host manifests](hosts) |
+| Check public mail routing and keys | `task dns` | [Mail DNS](cloudflare/README.md) |
+| Verify database and journal backup freshness | `task backup:verify` | [Physical recovery](docs/recovery.md) |
+| Inspect the latest offsite mail dump from B | `task mail:verify` | [Mail recovery](docs/mail.md) |
+| List recent mail snapshots independently of B | `task mail:list` | [Recovery without B](docs/mail.md#recovery-without-b) |
+
+For a service failure, follow [incident response](docs/incidents.md). Inspections leave the live
+services in place. Apply server changes only with explicit authorization.
+
+## Operator inputs
 
 Keep the private operator directory outside the checkout. It defaults to `../.secrets`. Set
 `REZICS_SECRETS` to its absolute path if this checkout lives elsewhere. Keep the directory owner-only.
@@ -25,16 +35,13 @@ Never commit rendered files, passwords, operator identities, recovery data or pr
 | Relative path under the private root | Purpose |
 | --- | --- |
 | `secret.json`, `server/{a,b}/operator-ed25519` | SSH targets and existing operator identities |
-| `rezics-token.json`, `secret.json` | Worker token and Cloudflare account |
-| `application-signing/{browser,vault}.pem` | Owner-only application signing keys |
-| `releases/production/` | Product configuration, installed state, history and release lock |
 | `releases/production/services/network.json` | Private IPv4 addresses keyed by a and b |
 | `releases/production/services/mail.json` | Expected domain, mail hostname and address |
 | `releases/production/services/forwarding.json` | Private address reference for operator review |
 | `stalwart-dkim.json` | Selectors used by the mail DNS check. Keep private key material local |
 | `secret.json` and `stalwart.json` | Object storage access and independent Restic password |
 
-## Production checks
+## Service checks
 
 Use OpenSSH with trusted host keys, dig and the private operator profile. Start with `task status`.
 This compares file hashes and checks running containers, units, the daily service results within
@@ -65,9 +72,11 @@ A and B have separate Compose projects at `/opt/rezics/compose.yml`. Keep the Ou
 database, attachments and object storage credentials with their recovery material. Keep Databasus
 control data and its encryption material together. Review backup history and restore results inside
 Databasus before any host move. The socket proxy on A routes to B over the private link.
+The application databases on B are separate from the mail cluster. The application listener and
+single journal writer run on A. Preserve both stores and the independent erasure journal.
 
 The two `rezics-next-snapshot` timers store distinct local recovery sets in
 `/var/backups/rezics-next`. Verify the selected directory with `sha256sum -c checksums`.
 The A job captures the erasure journal. The B job captures the application databases. Preserve
-journal continuity across restores. Follow the [application recovery guide](docs/recovery.md)
+journal continuity across restores. Follow the [physical recovery guide](docs/recovery.md)
 for PostgreSQL point-in-time and offsite journal recovery.

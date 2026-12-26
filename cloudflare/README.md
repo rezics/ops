@@ -6,7 +6,7 @@ These queries need no Cloudflare credentials. They do not validate the signing k
 complete SPF and DMARC policies.
 
 For an authorized change use the operator's Cloudflare CLI profile. Confirm the active account,
-zone and scopes with `cf auth whoami` and `cf auth scopes` before editing. Inspect the current
-records first. Keep the mail host DNS-only. Compare MX, SPF, DMARC, active senders and public DKIM
+zone and identity with `cf auth whoami`. Check the selected token's grant or the OAuth scopes
+before editing. Inspect the current records first. Keep the mail host DNS-only. Compare MX, SPF, DMARC, active senders and public DKIM
 records against the mail server. Use only public TXT values. Preserve other senders and unrelated
 tunnel routes. Retain the previous record values privately for rollback. Verify after propagation.

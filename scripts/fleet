@@ -70,10 +70,10 @@ def validate():
     managed = {str(path.relative_to(ROOT)) for folder in ['services', 'backup']
                for path in (ROOT / folder).rglob('*') if path.is_file()}
     managed.update(str(f.relative_to(ROOT)) for f in (ROOT / 'recovery/application').iterdir()
-                   if f.name not in {'README.md', 'transfer-platform.sh'})
+                   if f.name not in {'README.md', 'LICENSE'})
     if managed != sources:
         raise RuntimeError('Managed files and host manifests disagree')
-    for path in ['scripts/fleet', 'scripts/production', 'recovery/mail']:
+    for path in ['scripts/fleet', 'recovery/mail']:
         compile((ROOT / path).read_text(), path, 'exec')
     print(f'Local checks passed for both host manifests and {len(sources)} service sources')
 

@@ -7,7 +7,6 @@ tasks:
     desc: Validate manifests and scripts locally without private inputs
     cmds:
       - ./scripts/fleet validate
-      - ./scripts/production validate
   status:
     desc: Compare deployed files and check production services, daily jobs and mail DNS
     cmds:
@@ -24,43 +23,7 @@ tasks:
     desc: List recent recovery points directly from private storage
     cmds:
       - ./recovery/mail
-  release:status:
-    desc: Verify installed products and report interrupted changes
-    cmds:
-      - ./scripts/production status
-  release:init:
-    desc: Initialize a new production profile once, without activation
-    cmds:
-      - ./scripts/production init
-  release:plan:
-    desc: Prepare one candidate without activation (-- COMPONENT RUN_ID)
-    cmds:
-      - ./scripts/production plan {{.CLI_ARGS}}
-  release:deploy:
-    desc: Activate one approved candidate (-- COMPONENT RUN_ID)
-    cmds:
-      - ./scripts/production deploy {{.CLI_ARGS}}
-  release:rollback:
-    desc: Restore one compatible product (-- COMPONENT)
-    cmds:
-      - ./scripts/production rollback {{.CLI_ARGS}}
-  database:migrate:
-    desc: Apply the selected image's schema job (-- COMPONENT RUN_ID)
-    cmds:
-      - ./scripts/production migrate {{.CLI_ARGS}}
   backup:verify:
     desc: Verify daily snapshot checksums, application backup freshness and WAL service
     cmds:
       - ./scripts/fleet verify-backup
-  application:
-    desc: Publish or maintain a signed application channel only with --approve
-    cmds:
-      - ./scripts/production application {{.CLI_ARGS}}
-  handbook:
-    desc: Plan or deploy a completed handbook build, or roll back a specific Worker version
-    cmds:
-      - ./scripts/production handbook {{.CLI_ARGS}}
-  updates:
-    desc: Plan or deploy the update Worker by verified digest, or roll back an exact version
-    cmds:
-      - ./scripts/production updates {{.CLI_ARGS}}

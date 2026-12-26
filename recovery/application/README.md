@@ -51,3 +51,5 @@ networkless temporary server. Validate the account, authority and Vault relation
 downloads its own independently verified copy. Production recovery requires a separate operator decision.
 Restore into new storage, preserve original data, fence writers and sessions, reconcile account lifecycles
 and erasures, qualify admission and recovery, and move the service endpoints only after verification.
+
+The application recovery scripts and systemd units retain the [REZICS product license](LICENSE).
